@@ -2262,4 +2262,4 @@ misrepresented as being the original software.
 ==== 美術素材（CC0 1.0，不要求標示，這裡列出來道謝） ====
 
 Quaternius：Universal Base Characters、Universal Animation Library 1 和 2
-Poly Haven：terrazzo_tiles、concrete_floor_worn_001、rusty_metal_02、gravel_floor_02、metal_plate、metal_plate_02、plywood、brick_wall_003、denim_fabric、grey_plaster_03
+Poly Haven：terrazzo_tiles、concrete_floor_worn_001、rusty_metal_02、gravel_floor_02、metal_plate、plywood、metal_plate_02、brick_wall_003、denim_fabric、grey_plaster_03、stone_pavers、bark_platanus、large_sandstone_blocks_01、excavated_soil_wall、worn_planks、rock_wall_08、castle_brick_02_red、green_metal_rust、corrugated_iron_02、rectangular_facade_tiles、square_tiled_wall、dark_paneled_wood、wood_planks_grey、painted_brick、blue_plaster_weathered、coral_stone_wall、damp_beach_sand、weathered_plank_siding、herringbone_pavement、japanese_cedar_planks、grey_roof_tiles
