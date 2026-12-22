@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>末班車之後｜免費下載 Windows 版</title>
+<meta name="description" content="末班車開走之後，才輪到我們上班。單人動作遊戲：在深夜的地鐵站拿扳手打「誤點」，拆牆、排時刻表，把被浪費的時間搶回來。免費，Windows 10／11，下載後雙擊就能玩。">
+<meta property="og:title" content="末班車之後">
+<meta property="og:description" content="末班車開走之後，才輪到我們上班。免費的 Windows 單人動作遊戲。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://salmon-aigc.github.io/AfterLastTrain/">
+<meta property="og:image" content="https://salmon-aigc.github.io/AfterLastTrain/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#16382f">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--tile:#ebe5d8;--grout:#d8d0c0;--ink:#13201c;--soft:#46554f;--green:#16382f;--deep:#0d211c;--sig:#ff6f14;--cream:#fff4df;--num:"Barlow Condensed","Bahnschrift","Noto Sans TC",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--tile);color:var(--ink);font:17px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.in{width:min(1240px,100% - max(10vw,36px));margin-inline:auto}
+h2{font-weight:900;font-size:clamp(32px,4.6vw,56px);line-height:1.12;margin:0 0 .5em;text-wrap:balance}
+h3{font-weight:900;font-size:clamp(24px,2.6vw,34px);line-height:1.2;margin:0 0 .4em}
+p{margin:0 0 1em;max-width:34em}
+
+/* 站名牌 */
+nav{position:sticky;top:0;z-index:5;background:var(--green);color:var(--cream);border-bottom:5px solid var(--sig)}
+nav .in{display:flex;align-items:center;gap:6px;min-height:54px}
+nav b{font-weight:900;font-size:19px;margin-right:auto;white-space:nowrap}
+nav a{text-decoration:none;padding:12px;font-size:16px;white-space:nowrap}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+nav a.go{background:var(--sig);color:#1c0d02;font-weight:700;align-self:stretch;display:flex;align-items:center;padding-inline:20px}
+
+/* 開頭：標題的切口正好壓在月台邊上 */
+.hero{background:var(--deep);color:var(--cream)}
+.hero video{width:100%;height:min(calc(100svh - 59px - clamp(150px,17vw,250px)),56.25vw);min-height:300px;object-fit:cover;object-position:50% 72%;border-bottom:5px solid var(--sig)}
+h1{position:relative;margin:0;font-weight:900;font-size:clamp(50px,10.4vw,164px);line-height:1.1;white-space:nowrap;width:max-content;margin-top:calc(-.583em - 2px);filter:drop-shadow(0 3px 10px rgb(4 14 11/.55))}
+h1 span{display:block;clip-path:inset(-.1em -1em 47.2% -1em)}
+h1::after{content:attr(data-t);position:absolute;inset:0;clip-path:inset(53.4% -1em -.2em -1em);transform:translateX(.085em)}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 40px;padding-block:14px clamp(26px,3vw,44px)}
+.hero p{font-size:clamp(19px,2vw,27px);margin:0}
+.btn{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;background:var(--sig);color:#1c0d02;text-decoration:none;padding:15px 28px 16px;font-weight:900;font-size:22px;line-height:1.35}
+.btn small{font-weight:700;font-size:15px}
+.btn:hover{background:#ff8a3d}
+
+/* 磚牆 */
+.wall{background:linear-gradient(var(--grout) 2px,transparent 2px) 0 0/100% 58px,linear-gradient(90deg,var(--grout) 2px,transparent 2px) 0 0/116px 116px,linear-gradient(90deg,var(--grout) 2px,transparent 2px) 58px 58px/116px 116px,var(--tile);background-blend-mode:normal}
+.lead{padding-block:clamp(56px,8vw,120px) clamp(24px,3vw,44px)}
+.lead p{font-size:clamp(18px,1.6vw,21px)}
+
+/* 路線：四站 */
+.route{list-style:none;margin-block:0;padding:0 0 clamp(56px,8vw,120px);position:relative}
+.route li{display:grid;grid-template-columns:72px minmax(0,7fr) minmax(0,4fr);gap:0 clamp(20px,3vw,48px);align-items:center;position:relative;padding-block:clamp(16px,2vw,28px)}
+.route li::before{content:"";position:absolute;left:29px;top:0;bottom:0;width:14px;background:var(--sig)}
+.route li:first-child::before{top:50%}.route li:last-child::before{bottom:50%}
+.route i{position:relative;width:72px;height:72px;border-radius:50%;background:var(--cream);border:9px solid var(--ink);display:grid;place-items:center;font:900 30px/1 "Noto Sans TC","Microsoft JhengHei",sans-serif}
+.route img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.route .pair{display:grid;gap:10px}
+.route .t{background:var(--tile);padding:18px 0 18px 4px}
+.route .t p:last-child{margin:0}
+
+/* 隧道 */
+.tun{background:var(--deep);color:var(--cream)}
+.tun img{width:100%}
+.tun .in{padding-block:clamp(44px,6vw,88px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,5vw,80px)}
+.tun dl{margin:0;display:grid;gap:0}
+.tun dl div{display:grid;grid-template-columns:7.5em 1fr;gap:16px;padding:14px 0;border-top:1px solid rgb(255 244 223/.22)}
+.tun dt{font-weight:700}.tun dd{margin:0;color:#cfd9d0}
+
+/* 班表 */
+.board{background:var(--green);color:var(--cream);padding-block:clamp(56px,8vw,112px)}
+.board ol{list-style:none;margin:clamp(20px,3vw,40px) 0 0;padding:0}
+.board li{display:grid;grid-template-columns:3.2em minmax(0,5fr) minmax(0,6fr);gap:8px 28px;align-items:baseline;padding:18px 0;border-top:2px solid rgb(255 244 223/.2)}
+.board li b{font:600 clamp(34px,4vw,52px)/1 var(--num);color:#ffb070}
+.board li strong{font-size:clamp(22px,2.6vw,34px);font-weight:900;line-height:1.25}
+.board li span{color:#d6dfd4}
+
+/* 人 */
+.crew{padding-block:clamp(56px,8vw,112px) 0}
+.crew ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.crew li{display:flex;flex-direction:column;background:var(--green);color:var(--cream)}
+.crew li:nth-child(even){background:#1f4b3f}
+.crew img{width:100%;aspect-ratio:7/6;object-fit:cover;object-position:50% 0}
+.crew div{background:var(--deep);padding:18px 20px 24px;flex:1}
+.crew h3{font-size:26px}.crew p{margin:0;font-size:16px;line-height:1.6;color:#cfd9d0}
+
+/* 難度與操作 */
+.two{padding-block:clamp(56px,8vw,112px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(32px,6vw,96px)}
+.two h2{font-size:clamp(28px,3.2vw,42px)}
+.two dl{margin:0;background:var(--tile)}
+.two dl div{padding:16px 0;border-top:3px solid var(--ink)}
+.two dt{font-weight:900;font-size:22px}.two dd{margin:0;color:var(--soft)}
+table{width:100%;border-collapse:collapse;background:var(--tile)}
+th,td{text-align:left;padding:11px 12px 11px 0;border-top:1px solid #b9b09e;vertical-align:top}
+thead th{border-top:3px solid var(--ink);font-size:15px;color:var(--soft)}
+tbody th{font-weight:700}
+
+/* 下載 */
+.dl{background:var(--sig);color:#1c0d02;padding-block:clamp(56px,8vw,112px)}
+.dl .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,6vw,96px)}
+.dl .btn{background:var(--deep);color:var(--cream)}.dl .btn:hover{background:var(--green)}
+.dl ol{margin:0;padding-left:1.3em}.dl li{margin-bottom:.7em;padding-left:.3em}
+.dl ol b{font-weight:900}
+.dl details{margin-top:22px}.dl summary{cursor:pointer;font-weight:700;padding:8px 0}
+code{font:500 17px/1.5 var(--num);overflow-wrap:anywhere;letter-spacing:.02em}
+footer{background:var(--deep);color:#cfd9d0;padding-block:44px;font-size:16px}
+footer p{max-width:60em}footer p:last-child{margin:0}
+
+@media(max-width:900px){
+ .route li{grid-template-columns:52px minmax(0,1fr);align-items:start;gap:0 16px}
+ .route li::before{left:20px;width:12px}.route li:first-child::before{top:30px}.route li:last-child::before{bottom:auto;height:30px}
+ .route i{width:52px;height:52px;border-width:7px;font-size:21px}
+ .route .t{grid-column:2;padding:12px 0 10px}
+ .tun .in,.two,.dl .in{grid-template-columns:minmax(0,1fr)}
+ .crew ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .crew li:nth-child(3){background:#1f4b3f}.crew li:nth-child(4){background:var(--green)}
+ .board li{grid-template-columns:2.6em minmax(0,1fr)}.board li span{grid-column:2}
+}
+@media(max-width:680px){
+ nav a:not(.go){display:none}nav a.go{padding-inline:16px}
+ nav .in{width:auto;margin:0 0 0 18px}
+ .hero video{height:min(calc(100svh - 290px),120vw);object-position:38% 60%}
+ .btn{width:100%}
+ h1{font-size:17.2vw}
+ .wall{background-size:100% 40px,80px 80px,80px 80px,auto;background-position:0 0,0 0,40px 40px,0 0}
+ .tun dl div{grid-template-columns:1fr;gap:2px}
+ .crew div{padding:14px 14px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="主要"><div class="in"><b>末班車之後</b><a href="#play">玩什麼</a><a href="#tunnel">隧道</a><a href="#nights">五個夜班</a><a href="#keys">操作</a><a class="go" href="#download">下載</a></div></nav>
+
+<header class="hero">
+<video id="reel" autoplay muted loop playsinline poster="img/hero.jpg" aria-label="實機畫面：三個夜班維修員在月台上合力打掉一隻誤點"><source src="img/reel.mp4" type="video/mp4"></video>
+<div class="in">
+<h1 data-t="末班車之後"><span>末班車之後</span></h1>
+<div class="row"><p>末班車開走之後，才輪到我們上班。</p>
+<a class="btn" href="https://github.com/Salmon-AIGC/AfterLastTrain/releases/download/v1.0.0/AfterLastTrain.exe">免費下載 <small>Windows 10／11・244 MB・雙擊就能玩</small></a></div>
+</div>
+</header>
+
+<main>
+<section class="wall" id="play">
+<div class="in lead">
+<h2>白等掉的時間，半夜會爬出來</h2>
+<p>等公車、等電梯、等人回訊息。這些時間沒有消失，它們在地鐵站裡變成「誤點」：一堆磚、一座閘門、一支不肯閉嘴的廣播喇叭。你是夜班維修員，試用期第一天，工具是一把跟人一樣高的扳手。天亮以前，把時間搶回來，把車站修好。</p>
+</div>
+<ol class="route in">
+<li><i>打</i><img src="img/fight.jpg" alt="阿扳在月台上用大扳手打碎一隻誤點" width="1600" height="900" loading="lazy"><div class="t"><h3>跟著拍子揮扳手</h3><p>閃過去的那一刻，時間會慢下來。紅光閃起時換人上場，就是彈反。每種誤點都要換一種打法。</p></div></li>
+<li><i>拆</i><img src="img/wreck.jpg" alt="月台牆面被打穿，磚塊飛散" width="1600" height="900" loading="lazy"><div class="t"><h3>整座車站都打得爛</h3><p>牆、柱子、燈箱會掉磚、掉鋼、掉玻璃。把誤點打進牆裡，牆也算你的。</p></div></li>
+<li><i>排</i><img src="img/table.jpg" alt="時刻表畫面，三個人的招式排在時間軸上" width="1600" height="900" loading="lazy"><div class="t"><h3>排一張三個人的班表</h3><p>誤點停駛的時候，把三個人的招式卡排進時間軸。接得準，威力往上乘，然後一鏡到底演給你看。</p></div></li>
+<li><i>漲</i><div class="pair"><img src="img/car.jpg" alt="維修列車的車廂內部：工作桌、駕駛台，小號坐在沙發上" width="1600" height="900" loading="lazy"><img src="img/build.jpg" alt="車廂後段，玩家用磚和玻璃蓋的架子和設施" width="1600" height="900" loading="lazy"></div><div class="t"><h3>秒變成分，分變成年</h3><p>搶回來的時間和撿到的磚，帶回維修列車。車廂自己蓋、設施自己擺，放著就會一直賺秒。</p></div></li>
+</ol>
+</section>
+
+<section class="tun" id="tunnel">
+<img src="img/tunnel.jpg" alt="地下隧道網路：台車、岔路、別的列車和材料" width="1920" height="1080" loading="lazy">
+<div class="in"><div><h2>開台車鑽隧道，挑一條路進站</h2><p>每一夜都從一張隧道網路開始。你走一步，別的列車也走一步。一張圖一兩分鐘，走過的路可以直接衝回去。</p></div>
+<dl>
+<div><dt>近路</dt><dd>早點到有獎金，路上常常有強敵守著。</dd></div>
+<div><dt>繞遠路</dt><dd>撿得到磚、鋼、玻璃，準點獎金一路往下掉。</dd></div>
+<div><dt>轉轍器</dt><dd>扳一下，路障換邊擋。剛剛走不通的路通了，原本的路就沒了。</dd></div>
+<div><dt>紅燈</dt><dd>按一下，全線的車停三步。次數很少，留給真的會撞上的時候。</dd></div>
+</dl></div>
+</section>
+
+<section class="board" id="nights"><div class="in">
+<h2>五個夜班，加一個上不完的</h2>
+<ol>
+<li><b>01</b><strong>第一個夜班</strong><span>繞隧道進長夜站，把牆修回去。</span></li>
+<li><b>02</b><strong>霧裡有人廣播</strong><span>修好霧隧站的廣播，讓它報對月台。</span></li>
+<li><b>03</b><strong>慢了十一分鐘的鐘</strong><span>把鐘樓站的鐘調準，討回那十一分鐘。</span></li>
+<li><b>04</b><strong>沒有電的一夜</strong><span>找到總開關，把整條線的燈推回來。</span></li>
+<li><b>05</b><strong>全線停駛</strong><span>到終點站，替老班長打下班卡。</span></li>
+<li><b>∞</b><strong>無盡夜班</strong><span>五個夜班上完，才排得到這一班。</span></li>
+</ol>
+</div></section>
+
+<section class="wall">
+<div class="in crew">
+<h2>今晚的班</h2>
+<ul>
+<li><img src="img/ban.webp" alt="阿扳：橘色反光背心、安全帽、防塵面罩" width="640" height="549" loading="lazy"><div><h3>阿扳</h3><p>就是你。第一天上班就把牆打穿。說是牆先動手的。</p></div></li>
+<li><img src="img/hao.webp" alt="小號：站務帽、黃色背心、紅綠指揮棒" width="640" height="549" loading="lazy"><div><h3>小號</h3><p>管號誌。拿兩支指揮棒，飄在天上的歸小號打。每天都說公車誤點。</p></div></li>
+<li><img src="img/ding.webp" alt="釘姐：扛著道釘鎚的老師傅" width="640" height="549" loading="lazy"><div><h3>釘姐</h3><p>管鐵軌。話不多，一鎚下去通常就不用再講了。</p></div></li>
+<li><img src="img/cat.webp" alt="橘檢：橘色鐵皮拼成的貓" width="640" height="549" loading="lazy"><div><h3>橘檢</h3><p>列車檢查員。檢查便當，檢查暖氣，檢查你有沒有在摸魚。</p></div></li>
+</ul>
+</div>
+<div class="in two" id="keys">
+<div><h2>三種難度</h2>
+<dl>
+<div><dt>貴賓</dt><dd>一直按攻擊就好，看起來像練了二十年。沒玩過遊戲的人也適合。打到一半按 F1 也能打開。</dd></div>
+<div><dt>夜班</dt><dd>正常排班。會累，會痛，會準時下班。</dd></div>
+<div><dt>大夜</dt><dd>誤點更兇，手腳要更快。加給沒有比較多。</dd></div>
+</dl></div>
+<div><h2>操作</h2>
+<table><thead><tr><th scope="col">動作</th><th scope="col">鍵盤滑鼠</th><th scope="col">手把</th></tr></thead><tbody>
+<tr><th scope="row">移動</th><td>W A S D</td><td>左搖桿</td></tr>
+<tr><th scope="row">攻擊</th><td>左鍵</td><td>X</td></tr>
+<tr><th scope="row">閃避</th><td>右鍵或空白鍵</td><td>A</td></tr>
+<tr><th scope="row">換人、彈反</th><td>Q</td><td>RB</td></tr>
+<tr><th scope="row">技能、時刻表</th><td>E</td><td>Y</td></tr>
+<tr><th scope="row">選單</th><td>Esc</td><td>Start</td></tr>
+<tr><th scope="row">全螢幕</th><td>F11</td><td></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="dl" id="download"><div class="in">
+<div><h2>下載 1.0 版</h2>
+<p>一個檔案，不用安裝、不用帳號、不用連網路。存檔留在你自己的電腦裡。</p>
+<a class="btn" href="https://github.com/Salmon-AIGC/AfterLastTrain/releases/download/v1.0.0/AfterLastTrain.exe">下載 AfterLastTrain.exe <small>244 MB</small></a>
+<details><summary>核對檔案（SHA-256）</summary><code>9035d356b89cbc06c0182a731e818e061dc6edb82b4ed83afac8c997ba12f418</code></details>
+</div>
+<div><ol>
+<li>下載後直接雙擊。</li>
+<li>Windows 可能跳出藍色視窗，寫著「<b>Windows 已保護您的電腦</b>」。這是因為遊戲沒有買數位簽章。確定檔案是從這裡下載的，再按「<b>其他資訊</b>」、「<b>仍要執行</b>」。</li>
+<li>第一次開會多等幾秒，要替你的顯示卡準備畫面。</li>
+</ol>
+<p><b>需要：</b>64 位元的 Windows 10 或 11，支援 Vulkan 的顯示卡，8 GB 記憶體。開發時用的是一台只有 Intel 內建顯示卡的筆電，平均每秒 60 格；機器很燙的時候，最忙的畫面會掉到 40 格左右。還沒在別台電腦上試過，遇到問題請到 <a href="https://github.com/Salmon-AIGC/AfterLastTrain/issues">GitHub 留言</a>。</p>
+<p><b>注意：</b>遊戲裡有強光和閃爍。對閃光敏感的人請先問過醫師，不舒服就停下來休息。</p></div>
+</div></section>
+</main>
+
+<footer><div class="in">
+<p>站名、路線和人物都是虛構的。人物骨架與動作來自 Quaternius，部分貼圖來自 Poly Haven，都是 CC0。其他美術、音樂和音效都是這個專案自己做的。遊戲用 <a href="https://godotengine.org">Godot Engine</a> 製作（MIT 授權）。</p>
+<p>謝謝你上完這一班。記得吃早餐。</p>
+</div></footer>
+<script>
+{const v=document.getElementById('reel');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause();v.controls=true}}
+</script>
+</body>
+</html>
